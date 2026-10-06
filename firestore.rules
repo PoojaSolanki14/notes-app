@@ -1,0 +1,24 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // A note is readable and writable only by the user who owns the
+    // enclosing users/{userId} document. Everything else is denied.
+    match /users/{userId}/notes/{noteId} {
+      allow read, delete: if request.auth != null && request.auth.uid == userId;
+
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && validNote(request.resource.data);
+    }
+
+    // Partial updates are allowed, so each field is only checked when the
+    // write actually carries it.
+    function validNote(data) {
+      return (!('title' in data) || (data.title is string && data.title.size() <= 200))
+        && (!('body' in data) || (data.body is string && data.body.size() <= 20000))
+        && (!('color' in data) || (data.color is int && data.color >= 0 && data.color < 32))
+        && (!('pinned' in data) || data.pinned is bool);
+    }
+  }
+}
