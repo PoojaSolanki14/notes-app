@@ -14,6 +14,7 @@ Write, colour, pin and search your notes. Sign in and they follow you to any pho
 ![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore-FFCA28?logo=firebase&logoColor=black)
 ![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![License](https://img.shields.io/badge/license-All%20rights%20reserved-red)
 
 ### [⬇️ Download the APK](apk/NotesApp-v1.0.0.apk)
 
@@ -231,6 +232,14 @@ Check the spelling of your email. If you already have an account, use **Come on 
 
 **My notes aren't showing on my other phone**
 Make sure you're logged in with the same email on both phones and that both are connected to the internet.
+
+---
+
+## 📜 License
+
+**Copyright © 2026 Pooja Solanki. All rights reserved.**
+
+You are welcome to **view** this code and **install the app** for personal use. You may **not** copy, modify, reuse, publish, sell or submit this project (or any part of it) as your own without written permission. See [LICENSE](LICENSE) for the full terms.
 
 ---
 
